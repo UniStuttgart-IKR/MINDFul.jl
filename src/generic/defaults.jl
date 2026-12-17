@@ -110,6 +110,17 @@ function default_nodeview(nodeproperties::NodeProperties, transpondernumber::Int
     end
 end
 
+"""
+$(TYPEDSIGNATURES)
+
+Build the IBN attribute graph of one domain from its attribute graph `ag`, e.g. one of those returned by [`loadnetworkfile`](@ref).
+
+`ag` must carry the graph attributes `:ibnfid` and `:spectrumslots`, the node attributes used to construct the `NodeProperties`
+and the edge attribute `:distance`.
+Every internal node gets `transpondernumber` transponders and `pluggablenumber` pluggables (short-reach transmission modules if
+`useshortreachtransmissionmodules`), while border nodes (nodes of another `ibnfid`) get no equipment.
+`offsettime` is the initial time of the link state logs.
+"""
 function default_IBNAttributeGraph(ag::AG.OAttributeGraph{Int, SimpleDiGraph{Int}, Dict{Symbol}, Dict{Symbol}, Dict{Symbol, Any}}, transpondernumber::Int=25, pluggablenumber::Int=25; offsettime=now(), useshortreachtransmissionmodules=false)
     spectrumslots = AG.graph_attr(ag)[:spectrumslots]
     ibnfid = AG.graph_attr(ag)[:ibnfid]
